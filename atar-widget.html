@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATAR Estimator Widget</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;color:#14213d}.box{max-width:420px;margin:auto;border:1px solid #d9dee7;border-radius:12px;padding:20px}label{display:block;margin:12px 0 6px;font-weight:600}input{width:100%;padding:10px;border:1px solid #b9c2d0;border-radius:8px;box-sizing:border-box}button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:8px;background:#fca311;font-weight:700;cursor:pointer}.out{margin-top:16px;font-size:1.4rem;font-weight:800}.note{font-size:.85rem;color:#5b6577;margin-top:10px}a{color:#0b5cad}</style>
+</head>
+<body>
+<div class="box">
+  <h2>ATAR Estimator</h2>
+  <label for="agg">Aggregate (scaled marks total, out of 500)</label>
+  <input id="agg" type="number" min="0" max="500" step="0.1" placeholder="e.g. 410">
+  <button id="go">Estimate ATAR</button>
+  <div class="out" id="out"></div>
+  <p class="note">Estimate only. Official ATARs come from your state admissions centre. State calculators: <a href="https://atarscore.com">atarscore.com</a></p>
+</div>
+<script>
+// Aggregate (0-500) to ATAR percentile mapping based on published conversion patterns.
+const pts=[[500,99.95],[480,99.90],[460,99.75],[440,99.50],[420,99.00],[400,98.20],[380,97.00],[360,95.50],[340,93.50],[320,91.00],[300,88.00],[280,84.50],[260,80.50],[240,76.00],[220,71.00],[200,65.50],[180,59.50],[160,53.00],[140,46.50],[120,40.00],[100,33.50],[80,27.00],[60,20.50],[40,14.00],[20,7.50],[0,0]];
+function estimate(a){if(a>=500)return 99.95;for(let i=0;i<pts.length-1;i++){const[x1,y1]=pts[i],[x2,y2]=pts[i+1];if(a<=x1&&a>=x2){return y2+(y1-y2)*(a-x2)/(x1-x2);}}return 0;}
+document.getElementById('go').addEventListener('click',()=>{const a=parseFloat(document.getElementById('agg').value);const o=document.getElementById('out');if(isNaN(a)||a<0||a>500){o.textContent='Enter an aggregate between 0 and 500.';return;}o.textContent='Estimated ATAR: '+estimate(a).toFixed(2);});
+</script>
+</body>
+</html>
