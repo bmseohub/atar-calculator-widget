@@ -27,3 +27,8 @@ Enter the aggregate (the sum of scaled marks, out of 500 for most states). The w
 ## License
 
 MIT. Attribution appreciated but not required.
+
+## ATAR guides
+
+- [What is a good ATAR?](https://atarscore.com/what-is-a-good-atar.html)
+- [Change of preference 2026 guide](https://atarscore.com/change-of-preference-2026.html)
